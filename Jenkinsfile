@@ -27,7 +27,7 @@ pipeline {
           env.DEPLOYED = 'yes'
         }
         sh 'docker rm -f kanban || true'
-        sh 'docker run -d --name kanban --restart unless-stopped -p 80:8080 $IMAGE:$TAG'
+        sh 'docker run -d --name kanban --restart unless-stopped --memory=256m --cpus=0.5 -p 80:8080 $IMAGE:$TAG'
       }
     }
     stage('Health Check') {
@@ -50,7 +50,7 @@ pipeline {
       script {
         if (env.DEPLOYED == 'yes' && env.PREVIOUS) {
           sh 'docker rm -f kanban || true'
-          sh 'docker run -d --name kanban --restart unless-stopped -p 80:8080 $PREVIOUS'
+          sh 'docker run -d --name kanban --restart unless-stopped --memory=256m --cpus=0.5 -p 80:8080 $PREVIOUS'
           echo "ROLLBACK: restored ${env.PREVIOUS}"
         }
       }
